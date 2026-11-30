@@ -11,6 +11,7 @@ import { InteractiveBootSequence } from './components/InteractiveBootSequence';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { DownloadModal } from './components/DownloadModal';
 import { DonateModal } from './components/DonateModal';
+import { VaultPulseModal } from './components/VaultPulseModal';
 import { UploadsModal } from './components/UploadsModal';
 import { GuideModal } from './components/GuideModal';
 import { Footer } from './components/Footer';
@@ -52,6 +53,7 @@ export default function App() {
   const [donateModalOpen, setDonateModalOpen] = useState(false);
   const [uploadsModalOpen, setUploadsModalOpen] = useState(false);
   const [guideModalOpen, setGuideModalOpen] = useState(false);
+  const [vaultPulseModalOpen, setVaultPulseModalOpen] = useState(false);
   const [turboMode, setTurboMode] = useState(false);
 
   // Switch tab with smooth vertical scrolling to top
@@ -79,6 +81,9 @@ export default function App() {
   const handleOpenUploads = () => setUploadsModalOpen(true);
   const handleCloseUploads = () => setUploadsModalOpen(false);
 
+  const handleOpenVaultPulse = () => setVaultPulseModalOpen(true);
+  const handleCloseVaultPulse = () => setVaultPulseModalOpen(false);
+
   const handleExploreArch = () => {
     handleTabChange('ecosystem');
   };
@@ -101,7 +106,7 @@ export default function App() {
       opacity: 0,
       y: -20,
       transition: {
-        duration: 0.22,
+        duration: 0.25,
         ease: [0.22, 1, 0.36, 1],
       },
     },
@@ -124,6 +129,7 @@ export default function App() {
         onOpenDonate={handleOpenDonate}
         onOpenGuide={handleOpenGuide}
         onOpenUploads={handleOpenUploads}
+        onOpenVaultPulse={handleOpenVaultPulse}
       />
 
       {/* 3. Main Animated Page Content with Smooth Vertical Fade In-Out */}
@@ -576,7 +582,13 @@ export default function App() {
         onClose={handleCloseDonate}
       />
 
-      {/* 10. Footer */}
+      {/* 10. VaultPulse Ecosystem Modal */}
+      <VaultPulseModal
+        isOpen={vaultPulseModalOpen}
+        onClose={handleCloseVaultPulse}
+      />
+
+      {/* 11. Footer */}
       <Footer
         onOpenDownload={handleOpenDownload}
         onOpenTerminal={handleOpenTerminal}

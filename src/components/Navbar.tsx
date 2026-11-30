@@ -15,6 +15,7 @@ import {
   Activity,
   BookOpen,
   UploadCloud,
+  Share2,
 } from 'lucide-react';
 import { PageTabId } from '../types';
 
@@ -26,6 +27,7 @@ interface NavbarProps {
   onOpenDonate: () => void;
   onOpenGuide?: () => void;
   onOpenUploads?: () => void;
+  onOpenVaultPulse?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -36,6 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenDonate,
   onOpenGuide,
   onOpenUploads,
+  onOpenVaultPulse,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [livePing, setLivePing] = useState(13);
@@ -171,6 +174,15 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <DollarSign className="w-3.5 h-3.5 text-amber-400" />
           <span>Donate UPI</span>
+        </button>
+
+        {/* [⚡ VaultPulse Matrix] */}
+        <button
+          onClick={onOpenVaultPulse}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium font-mono text-cyan-300 hover:text-cyan-200 hover:bg-cyan-500/20 transition-all duration-200 cursor-pointer select-none whitespace-nowrap border border-cyan-500/40 hover:border-cyan-400/80 bg-cyan-950/40 shadow-[0_0_10px_rgba(0,240,255,0.2)]"
+        >
+          <Share2 className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+          <span>VaultPulse</span>
         </button>
       </nav>
 
@@ -361,6 +373,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Terminal className="w-4 h-4 text-emerald-400" />
             <span className="text-emerald-300 font-semibold">Launch CLI Diagnostic</span>
+          </button>
+
+          {/* [📱 VaultPulse APK & Sync] */}
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenVaultPulse?.();
+            }}
+            className="flex items-center justify-between py-2.5 px-3.5 rounded-xl w-full text-left text-cyan-300 bg-cyan-950/40 border border-cyan-500/40 hover:bg-cyan-950/60 transition-all shadow-[0_0_12px_rgba(0,240,255,0.15)]"
+          >
+            <div className="flex items-center gap-2.5">
+              <Share2 className="w-4 h-4 text-cyan-400" />
+              <span className="font-bold">VaultPulse APK &amp; Sync</span>
+            </div>
+            <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">v1.0 APK</span>
           </button>
 
           {/* [💛 Donate UPI Action] */}

@@ -19,7 +19,9 @@ import {
   Layers,
   Lock,
   Flame,
-  Clock
+  Clock,
+  Smartphone,
+  Box
 } from 'lucide-react';
 
 interface DownloadModalProps {
@@ -408,6 +410,63 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Ecosystem Companion Packages & Debian Suite */}
+        <div className="space-y-3 pt-2">
+          <div className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-cyan-400" />
+            Ecosystem Packages &amp; Mobile Companions:
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* VaultPulse Mobile APK */}
+            <a
+              href="https://github.com/undercoverking360-svg/share-dbms/releases/download/v1.0.0/VaultPulse.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3.5 rounded-xl bg-[#0c1424] hover:bg-[#121f38] border border-cyan-500/40 hover:border-cyan-400 transition-all flex items-center justify-between group cursor-pointer shadow-[0_0_15px_rgba(0,240,255,0.1)]"
+            >
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 font-bold flex items-center gap-1">
+                    <Smartphone className="w-3 h-3 text-cyan-400" /> OFFICIAL APK
+                  </span>
+                  <span className="text-[10px] font-mono text-emerald-400">9.5 MB • Android &amp; Waydroid</span>
+                </div>
+                <div className="font-cyber font-bold text-xs sm:text-sm text-white group-hover:text-cyan-300 transition-colors">
+                  VaultPulse Android APK (v1.0.0)
+                </div>
+                <div className="text-[11px] text-slate-400 font-mono">
+                  1-Tap offline P2P transfer between mobile &amp; PC
+                </div>
+              </div>
+              <Download className="w-5 h-5 text-cyan-400 group-hover:translate-y-0.5 transition-transform shrink-0 ml-2" />
+            </a>
+
+            {/* Ritesh PC OS Debian Core Package */}
+            <a
+              href="https://github.com/undercoverking360-svg/share-dbms/releases/download/v1.0.0/ritesh-pc-os_1.0.0_amd64.deb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3.5 rounded-xl bg-[#0c1424] hover:bg-[#121f38] border border-purple-500/40 hover:border-purple-400 transition-all flex items-center justify-between group cursor-pointer shadow-[0_0_15px_rgba(168,85,247,0.1)]"
+            >
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950/80 border border-purple-500/40 text-purple-300 font-bold flex items-center gap-1">
+                    <Box className="w-3 h-3 text-purple-400" /> DEBIAN (.DEB)
+                  </span>
+                  <span className="text-[10px] font-mono text-emerald-400">8.1 MB • Universal Linux</span>
+                </div>
+                <div className="font-cyber font-bold text-xs sm:text-sm text-white group-hover:text-purple-300 transition-colors">
+                  RITESH PC OS Core Suite (.deb)
+                </div>
+                <div className="text-[11px] text-slate-400 font-mono">
+                  Bootloader Engine, Turbo Fan &amp; App Freezer Suite
+                </div>
+              </div>
+              <Download className="w-5 h-5 text-purple-400 group-hover:translate-y-0.5 transition-transform shrink-0 ml-2" />
+            </a>
+          </div>
+        </div>
 
         {/* Flashing Guide Tabs */}
         <div className="space-y-3 pt-2">
